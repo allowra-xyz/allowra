@@ -1,0 +1,448 @@
+{
+ "source": "https://reference-data-directory.vercel.app/feeds-robinhood-mainnet.json",
+ "readAt": "2026-12-14",
+ "note": "candidates only: the keeper reads description() and latestRoundData() of each feed on chain at the snapshot block",
+ "feeds": [
+  {
+   "name": "Robinhood TSLA (24/7)",
+   "proxy": "0x39edf5ef54150a30d2c4f1b982fbb8f93050bc37",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": null
+  },
+  {
+   "name": "Robinhood SGOV-USD",
+   "proxy": "0xa0df4ee0fff975306345875e3548fcc519577a11",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood EWY / USD",
+   "proxy": "0xefdf54610b62a7753ec30bdc380847c12d32e1d1",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood GOOGL / USD",
+   "proxy": "0xf6f373a037c30f0e5010d854385ca89185ae638b",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "BTC.B / USD",
+   "proxy": "0x5bb5e6a17a477d5b6fec77b4322dad4a66bfb732",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "ANT / USD",
+   "proxy": "0x2ce18e8d24018b6d25fd8d920fb4a9915f3a233f",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood NVDA (24/7)",
+   "proxy": "0x321a36e441dfbada01aa6f9884f14a344e133d1f",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": null
+  },
+  {
+   "name": "Robinhood GOOGL (24/7)",
+   "proxy": "0x53e040d2c8c9278cbc4b702328ac652068a0e063",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": null
+  },
+  {
+   "name": "Robinhood QQQ / USD",
+   "proxy": "0x80901d846d5d7b030f26b480776ee3b29374c2ae",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood TSM / USD",
+   "proxy": "0x874cf94aa8ec88fd9560094dd065f2fb3e41fc2f",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "WEETH / USD",
+   "proxy": "0xf882e1d50352aecb0ac85378378918bcf40511e7",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood COIN / USD",
+   "proxy": "0xa3a468a452940b7d6b69991207b508c609a98ef2",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood PLTR / USD",
+   "proxy": "0x820abedff239034956b7a9d2f0a331f9f075eb4c",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "LINK / USD",
+   "proxy": "0xe86e3422aa9b5e8ee9f3e41a63975bc387a8bce9",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood RGTI / USD",
+   "proxy": "0x2a045cf1c49c61c166c036d2f06fa2d2d984f765",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "USDS / USD",
+   "proxy": "0x2d88d75b625633dccd65d9d53bfdd3aea2d8e84f",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood ORCL / USD",
+   "proxy": "0x0e6a64a2b58a6693a531e6c555f3a5d042eea844",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood MSTR / USD",
+   "proxy": "0x396118bdfb181e6240e74d243f266b061c0edc3d",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "USDT / USD",
+   "proxy": "0xbf3550b6fae1671da7c238af12e03ac586bef3b1",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood SNDK (24/7)",
+   "proxy": "0x7fa2c251b345b8492c039a59a42b38603a05ed9b",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": null
+  },
+  {
+   "name": "Robinhood RKLB / USD",
+   "proxy": "0x045477bf65aef6f4f2386ad0164579e48381cc74",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood SPCX / USD",
+   "proxy": "0xb265810950ba6c5c0ff821c9963014a56fd8bffb",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "ETH / USD",
+   "proxy": "0x78f3556b67e17df817d51ef5a990cdaf09e8d3a9",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "SYRUPUSDC / USDC Exchange Rate",
+   "proxy": "0x6317f016fa3e312c4625dee51d32b43a223011f8",
+   "decimals": 18,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "EURC / USD",
+   "proxy": "0xff2b10c1973ed10c841434f98e456d8f3a0d7dd8",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood USAR-USD",
+   "proxy": "0xa994d3684e8400a6c8078226925779fdee682dd9",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood SPY / USD",
+   "proxy": "0x319724394d3a0e3669269846abe664cd621f9f6a",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood TSLA / USD",
+   "proxy": "0x4a1166a659a55625345e9515b32adecea5547c38",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood SNDK / USD",
+   "proxy": "0xfb133fa4b7b385802b693a293606682df47109a3",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "ENA / USD",
+   "proxy": "0x2a291496b3aa19d8948e442ef28ee952f3ee97e8",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood IONQ / USD",
+   "proxy": "0x22efec4919baf55f360e0edee4abeb26de4971eb",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "USDG / USD",
+   "proxy": "0x61b7e5650328764b076a108eff5fa7282a1b9ad2",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood CRCL / USD",
+   "proxy": "0x6652edf64ba3731c4f2d3ce821a0fb1f1f6b482a",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood AMZN / USD",
+   "proxy": "0xd5a1508ced74c084ebf3cbe853e2c968fb2a651c",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "WSTETH / USD",
+   "proxy": "0x3f5040b50fb37934573b210fe54b53a6f1a792e8",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood INTC / USD",
+   "proxy": "0x3f390c5c24628ac7c489515402235fead71d1913",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "WBTC / USD",
+   "proxy": "0x62107b0d3ada75fc1697fd342d99eed947a3aa5e",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood MU / USD",
+   "proxy": "0x425eefdcf05ed6526c3ce61af99429a228a6d596",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood AAPL / USD",
+   "proxy": "0x6b22a786baa607d76728168703a39ea9c99f2cd0",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "SYRUPUSDT / USDT Exchange Rate",
+   "proxy": "0xbb688c0184ce03fedac89d71cce752ab21bc2999",
+   "decimals": 18,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood NVDA / USD",
+   "proxy": "0x379ec4f7c378f34a1b47e4f3cbebcbac3e8e9f15",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "LBTC / USD",
+   "proxy": "0xa621344adaee699491597fd8890e0c59a5bfbe59",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood DELL-USD",
+   "proxy": "0x1c6c8cadbe02e19129c39ddb92281ce4c0bf206b",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "syrupUSDG / USDG Exchange Rate",
+   "proxy": "0xdd194c66adcb422f188a04434e4824d70c151cf0",
+   "decimals": 18,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "USDC / USD",
+   "proxy": "0x9e6f4605992a899ee2999999f3ec80c41f452546",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood NBIS / USD",
+   "proxy": "0xe1d87b116ba0fe898998f1d140339d1fa1e09705",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "WEETH / EETH Exchange Rate",
+   "proxy": "0xb63f44e40aa811cc69fc55da786a5f3834100b4a",
+   "decimals": 18,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood CLSK / USD",
+   "proxy": "0x810c12d3a554bc47fd39597fe3b3aac4941f50ef",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood ASML / USD",
+   "proxy": "0xb4106147e8cce40b7d46124090d373a71b70f87d",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "CBBTC / USD",
+   "proxy": "0x0009cd492adf8167f9eebf1293556a673530a21a",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood BABA / USD",
+   "proxy": "0x62cc8f9b5f56a33c9c8a60c8b92779f523c4e984",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood USO / USD",
+   "proxy": "0x75a9c76ef439e2c7c2e5a34ab105ecfe3766431c",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "SYRUPUSDC / USD",
+   "proxy": "0x8765c3b9cda41d1029e780d0c1c37c8200dc4675",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood META / USD",
+   "proxy": "0x7c38c00c30bee9378381e7b6135d7283356d71b1",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood MSFT / USD",
+   "proxy": "0x45c3c877c15e6ba2ebb19ea114ea508d14c1af2e",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "BTC / USD",
+   "proxy": "0xa2c5184bf03d373dc9de4876eb4bce595b460251",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood SLV / USD",
+   "proxy": "0x209b73908e92ae021826ed79609845451ecba2ce",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood CRWV / USD",
+   "proxy": "0xe1b3aabcafad1c94708dc1367dcff8aa4407487c",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "Robinhood AMD / USD",
+   "proxy": "0x943a29e7ae51a4798823ca9eed2ed533b2a22c72",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "GLD / USD",
+   "proxy": "0x470a51258068043bd43dc0a56245625c9fe86eb0",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "Robinhood GME / USD",
+   "proxy": "0x27c71df6a64fb476468edf256cf72c038bab5b67",
+   "decimals": 8,
+   "heartbeat": 86400,
+   "marketHours": "us_equities_24/5"
+  },
+  {
+   "name": "WSTETH / STETH Exchange Rate",
+   "proxy": "0x8e3eb706b170c8fd1ddcd402932d952887736f9a",
+   "decimals": 18,
+   "heartbeat": 86400,
+   "marketHours": "Crypto"
+  },
+  {
+   "name": "USDE / USD",
+   "proxy": "0xb9fb4e65744e4178894f7c61cf80e8a48a5f224a",
+   "decimals": 8,
+   "heartbeat": 3600,
+   "marketHours": "Crypto"
+  }
+ ]
+}
