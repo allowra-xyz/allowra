@@ -1,16 +1,18 @@
 #!/usr/bin/env node
 // Draws the site's own images with sharp (no external assets): the hero still (public/art/hero-ring.webp), the icons
 // (public/favicon.ico, icon.png, apple-icon.png, icon.webp) and the share image (public/opengraph-image.jpg). Prints the
-// share image's sha256 prefix for OG_V in src/lib/seo.ts. When the owner's logo arrives, referensi/tools/apply-owner-assets.mjs
-// replaces the icons.
+// share image's sha256 prefix for OG_V in src/lib/seo.ts. The icons come from the owner's logo in public/brand:
+//   node scripts/make-assets.mjs [--from "<folder with ALLOWRA.png, ALLOWRA.jpg, ALLOWRA_BANNER.jpg>"]
 import { createHash } from "node:crypto";
-import { writeFileSync, readFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pub = (f) => join(root, "public", f);
+const p = (f) => join(root, f);
+mkdirSync(p("public/brand"), { recursive: true });
 
 function rng(seed) {
   let h = seed >>> 0;
@@ -47,45 +49,54 @@ function ringDots(w, h, cx, cy, R, n, seed) {
 const hero = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000"><rect width="1600" height="1000" fill="#000"/>${ringDots(1600, 1000, 800, 500, 430, 9000, 7)}</svg>`;
 await sharp(Buffer.from(hero)).webp({ quality: 78 }).toFile(pub("art/hero-ring.webp"));
 
-// mark: twelve dots on a ring, one larger in green, centre dot
-function markSvg(size, bg = "#000") {
-  const c = size / 2;
-  const R = size * 0.34;
-  let dots = "";
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
-    const big = i === 0;
-    dots += `<circle cx="${(c + Math.cos(a) * R).toFixed(2)}" cy="${(c + Math.sin(a) * R).toFixed(2)}" r="${(size * (big ? 0.1 : 0.056)).toFixed(2)}" fill="${big ? "#ccff00" : "#fff"}"/>`;
-  }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${size * 0.18}" fill="${bg}"/>${dots}<circle cx="${c}" cy="${c}" r="${size * 0.085}" fill="#fff"/></svg>`;
+// With --from "<folder>", the owner's originals (never edited) are converted into public/brand first.
+const fromIdx = process.argv.indexOf("--from");
+if (fromIdx > 0) {
+  const src = process.argv[fromIdx + 1];
+  await sharp(`${src}/ALLOWRA.png`).ensureAlpha().trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 1 }).resize({ height: 512 }).webp({ quality: 92, alphaQuality: 100 }).toFile(p("public/brand/allowra-mark.webp"));
+  await sharp(`${src}/ALLOWRA.jpg`).resize(1024, 1024).webp({ quality: 90 }).toFile(p("public/brand/allowra-logo.webp"));
+  await sharp(`${src}/ALLOWRA_BANNER.jpg`).resize(1500, 500).webp({ quality: 86 }).toFile(p("public/brand/allowra-banner.webp"));
 }
-await sharp(Buffer.from(markSvg(192))).png().toFile(pub("icon.png"));
-await sharp(Buffer.from(markSvg(180))).png().toFile(pub("apple-icon.png"));
-await sharp(Buffer.from(markSvg(512))).webp({ quality: 90 }).toFile(pub("icon.webp"));
-// favicon.ico with one 48x48 PNG inside
-const png48 = await sharp(Buffer.from(markSvg(48))).png().toBuffer();
-const ico = Buffer.alloc(6 + 16);
-ico.writeUInt16LE(0, 0);
-ico.writeUInt16LE(1, 2);
-ico.writeUInt16LE(1, 4);
-ico.writeUInt8(48, 6);
-ico.writeUInt8(48, 7);
-ico.writeUInt8(0, 8);
-ico.writeUInt8(0, 9);
-ico.writeUInt16LE(1, 10);
-ico.writeUInt16LE(32, 12);
-ico.writeUInt32LE(png48.length, 14);
-ico.writeUInt32LE(22, 18);
-writeFileSync(pub("favicon.ico"), Buffer.concat([ico, png48]));
+// App icons and favicon from the owner's logo tile, cropped towards the mark so it still reads at 16 px.
+const logoTile = readFileSync(p("public/brand/allowra-logo.webp"));
+const tileSide = (await sharp(logoTile).metadata()).width;
+const crop = (keep) => {
+  const side = Math.round(tileSide * keep);
+  const off = Math.round((tileSide - side) / 2);
+  return sharp(logoTile).extract({ left: off, top: off, width: side, height: side });
+};
+await crop(0.78).resize(192, 192).png().toFile(pub("icon.png"));
+await crop(0.78).resize(180, 180).png().toFile(pub("apple-icon.png"));
+await crop(0.78).resize(512, 512).webp({ quality: 90 }).toFile(pub("icon.webp"));
+const sizes = [16, 32, 48];
+const icoSrc = await crop(0.72).png().toBuffer();
+const pngs = await Promise.all(sizes.map((s) => sharp(icoSrc).resize(s, s, { kernel: "lanczos3" }).ensureAlpha().png().toBuffer()));
+const head = Buffer.alloc(6 + 16 * sizes.length);
+head.writeUInt16LE(0, 0);
+head.writeUInt16LE(1, 2);
+head.writeUInt16LE(sizes.length, 4);
+let offset = head.length;
+sizes.forEach((s, i) => {
+  const o = 6 + 16 * i;
+  head.writeUInt8(s, o);
+  head.writeUInt8(s, o + 1);
+  head.writeUInt16LE(1, o + 4);
+  head.writeUInt16LE(32, o + 6);
+  head.writeUInt32LE(pngs[i].length, o + 8);
+  head.writeUInt32LE(offset, o + 12);
+  offset += pngs[i].length;
+});
+writeFileSync(pub("favicon.ico"), Buffer.concat([head, ...pngs]));
 
 // share image 1200x630: black, ring right, wordmark + line left
 const fontCss = `@font-face{font-family:G;src:url(data:font/woff2;base64,${readFileSync(join(root, "src/fonts/geist-variable.woff2")).toString("base64")})}`;
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><style>${fontCss}</style><rect width="1200" height="630" fill="#000"/>${ringDots(1200, 630, 900, 315, 270, 5200, 11)}
-<text x="64" y="120" font-family="G, sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-0.5">ALLOWRA</text>
+<text x="112" y="120" font-family="G, sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-0.5">ALLOWRA</text>
 <text x="64" y="300" font-family="G, sans-serif" font-size="64" font-weight="300" fill="#fff" letter-spacing="-2.5">Open approvals,</text>
 <text x="64" y="370" font-family="G, sans-serif" font-size="64" font-weight="300" fill="#fff" letter-spacing="-2.5">counted per spender.</text>
 <rect x="64" y="440" width="520" height="1" fill="#fff" fill-opacity="0.6"/>
 <text x="64" y="480" font-family="G, sans-serif" font-size="22" fill="#fff" fill-opacity="0.8">Robinhood Chain · stock tokens, USDG, WETH, Permit2</text></svg>`;
-const ogBuf = await sharp(Buffer.from(og)).jpeg({ quality: 86 }).toBuffer();
+const ogMark = await sharp(p("public/brand/allowra-mark.webp")).resize(38, 38, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+const ogBuf = await sharp(Buffer.from(og)).composite([{ input: ogMark, left: 64, top: 91 }]).jpeg({ quality: 86 }).toBuffer();
 writeFileSync(pub("opengraph-image.jpg"), ogBuf);
 console.log("OG_V", createHash("sha256").update(ogBuf).digest("hex").slice(0, 8));

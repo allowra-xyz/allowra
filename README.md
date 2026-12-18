@@ -1,14 +1,14 @@
 # ALLOWRA
 
-ALLOWRA is a public index of token approvals on Robinhood Chain, read from the spender's side. A wallet that approved a contract once can still have those tokens moved by it today, and nobody adds this up per spender. ALLOWRA reads every open approval of the official stock tokens, USDG and WETH (including Permit2 allowances), takes the smaller of the allowance and the wallet's balance, prices it with Chainlink at one block, and publishes the result as one Merkle root per day that anyone can check against the chain's own state root.
+ALLOWRA is a public index of token approvals on Robinhood Chain, read from the spender's side. A wallet that approved a contract once can still have those tokens moved by it today, and nobody adds this up per spender. ALLOWRA reads open approvals of the official stock tokens, USDG and WETH (including Permit2 allowances), says how much of the approval history it has read, takes the smaller of the allowance and the wallet's balance, prices it with Chainlink at one block, and hashes each counted day into one Merkle root. `AllowraLedger` takes those roots so that anyone can check them against the chain's own state root; no day has been published on it yet.
 
 ## Read this before anything else
 
 This repository is the working code behind https://allowra.xyz.
 
-- **What runs today.** The spender board, spender pages, the address check, the evidence page and the one-click "Recount a spender" (20 random pairs: header hash, Merkle path, live reads and storage proofs, all in your browser, no wallet).
+- **What runs today.** The spender board, spender pages, the address check, the evidence page and the one-click "Recount a spender" (up to 20 random pairs: header hash, Merkle path, live reads and storage proofs, all in your browser, no wallet).
 - **Where the data comes from.** Approval events and balances are read from the official Robinhood Chain RPC by the keeper in `keeper/`; every day file records how much of the event history it actually read (`index.complete`, `index.blockShare`), and the site shows that share.
-- **The contract.** `AllowraLedger` stores one root per UTC day, anchored to a real block hash, and accepts faults from anyone with a storage proof (wrong value, closed pair, omitted pair, order, scope). It is written and tested here; it is not deployed yet.
+- **The contract.** `AllowraLedger` stores one root per UTC day, anchored to a real block hash, and accepts faults from anyone with a storage proof (wrong value, closed pair, omitted pair, order, scope). It is deployed on Robinhood Chain and its source is verified on the explorer; no day has been published on it yet.
 - **Planned, not built.** Seven published days in a row, implementation-change alerts and a paid API for the board (token features, Concept).
 - **Not claimed.** A small number is not a safety guarantee, a large one is not proof of wrongdoing, ALLOWRA does not revoke anything, and $ALRA has no promised value.
 
@@ -54,7 +54,7 @@ ALLOWRA_FORK_URL=<Robinhood Chain RPC URL> forge test --match-contract AllowraFo
 ### What was checked for this snapshot
 
 14 Dec 2026 (UTC), Node.js 25.8.2, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 34 pass / 0 fail; `npm run build` 22 routes; `forge test` 41 passed (36 unit, hostile and fuzz tests in `AllowraLedgerTest`, 4 `AllowraTrieTest`, 1 invariant with 64 runs); fork suite 4 passed against Robinhood Chain block 137341593; local end-to-end browser run on anvil (chain id 4663) with injected wallets, 26 of 26 checks: recount, wallet dialog, add chain, account menu, leaf check, drawSample, deploy from the wallet + `verify-deployment`, no sideways overflow at 360 to 1440 px. Measured deploy gas of AllowraLedger: 3,103,638.
-Not run for this snapshot: a publication on Robinhood Chain mainnet (the contract is not deployed yet).
+18 Dec 2026 (UTC), from a clean copy of this repository after `npm ci`: `npm run typecheck` exit 0; `npm test` 34 pass / 0 fail; `npm run build` exit 0; `forge test --no-match-contract Fork` 41 passed; `verify-deployment` passed every check against the deployed contract on Robinhood Chain. Not run for this snapshot: a publication of a day on Robinhood Chain.
 
 ## Look at the site
 
@@ -70,7 +70,7 @@ Open http://localhost:7240. With no configuration it reads the public Robinhood 
 
 | Contract | Address | Explorer |
 |---|---|---|
-| AllowraLedger | not deployed yet | not deployed yet |
+| AllowraLedger | `0x9ecbb26421094b4f3ea032e1f53a67c1bd4d953c` | [Blockscout](https://robinhoodchain.blockscout.com/address/0x9ecbb26421094b4f3ea032e1f53a67c1bd4d953c) |
 
 AllowraLedger records one root per UTC day with the snapshot block, its state root (from the block header, checked against the hash the chain's ArbSys precompile returns), leaf count, day-file hash and totals. Anyone can anchor a recent block, draw the day's random check of 16 leaves, prove them, and record faults. It has no owner, no admin, no fee, no pause, no upgrade and holds no funds; the publisher can post one root per day and a new version only after a fault (at most three).
 

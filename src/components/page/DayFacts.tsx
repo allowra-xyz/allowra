@@ -1,6 +1,7 @@
 import type { DaySummary } from "@/lib/server/view";
 import { dateOfDay, usdShort, utc, age } from "@/lib/format";
 import { explorerTx } from "@/config/brand";
+import { ledgerLive } from "@/config/contracts";
 
 /* The facts of one day, one line each; used in page heads. */
 export function DayFacts({ s, prices, index }: { s: DaySummary; prices?: { priced: number; tokens: number; medianAge: number | null; maxAge: number | null }; index?: { targets: number; complete: number; blockShare: number } | null }) {
@@ -20,7 +21,7 @@ export function DayFacts({ s, prices, index }: { s: DaySummary; prices?: { price
           "published on chain"
         )
       ) : (
-        "keeper dry run, not published (the contract is not deployed yet)"
+        `keeper dry run, not published ${ledgerLive() ? "on AllowraLedger" : "(the contract is not deployed yet)"}`
       ),
     ],
   ];

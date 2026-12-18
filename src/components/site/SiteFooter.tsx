@@ -43,7 +43,7 @@ export function SiteFooter() {
         </div>
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-[13px] text-white/60">
           <p>
-            {BRAND.name} reads {CHAIN.name} (chain id {CHAIN.id}). {ledgerLive() ? "Daily roots are on the AllowraLedger contract." : "AllowraLedger is not deployed yet."} A small number is not a
+            {BRAND.name} reads {CHAIN.name} (chain id {CHAIN.id}). {ledgerLive() ? "The AllowraLedger contract is deployed; each day shows whether its root is published." : "AllowraLedger is not deployed yet."} A small number is not a
             safety guarantee.
           </p>
           <div className="flex items-center gap-4">

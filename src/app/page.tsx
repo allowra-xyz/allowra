@@ -87,10 +87,10 @@ export default function Home() {
         <div className="wrap">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.62fr)]">
             <h2 className="t-display max-w-[14ch]" data-reveal>
-              One block, every open approval.
+              Open approvals, at one block.
             </h2>
             <p className="max-w-[460px] text-[16px] leading-snug text-[var(--color-ink2)]" data-reveal>
-              Wallets approve a spender once and forget it. {BRAND.name} reads every approval of the official stock tokens, USDG and WETH at a single block, keeps the ones still open, and adds up what each
+              Wallets approve a spender once and forget it. {BRAND.name} collects approvals of the official stock tokens, USDG and WETH, checks them at a single block, keeps the ones still open, and adds up what each
               spender could transfer right now: the smaller of the allowance and the balance, priced with Chainlink.
             </p>
           </div>
@@ -101,7 +101,7 @@ export default function Home() {
             {[
               ["Spender side", "Counted from the spender.", "Approval lists normally start from one wallet. Here every pair is grouped by the contract that can spend it, so one compromised spender shows its whole reach."],
               ["Pullable now", "Dollars, not allowances.", "An unlimited allowance on an empty wallet is worth nothing today. Each pair counts min(allowance, balance), and Permit2 also caps it by the wallet's approval to Permit2."],
-              ["Anchored daily", ledgerLive() ? "A root on chain every day." : "A root per day, contract next.", "Each day's leaves hash to one Merkle root tied to the block's state root. Anyone can prove a leaf against the chain or record a fault on AllowraLedger."],
+              ["Built to be anchored", ledgerLive() ? "One root per counted day." : "A root per day, contract next.", "A day's leaves hash to one Merkle root tied to the block's state root. Once it is published on AllowraLedger, anyone can prove a leaf or record a fault there."],
             ].map(([k, h, p]) => (
               <div key={k} className="col-rule" data-reveal>
                 <p className="t-label text-[var(--color-mute)]">{k}</p>
@@ -223,7 +223,7 @@ export default function Home() {
           </h2>
           <div className="max-w-[420px]" data-reveal>
             <p className="text-[16px] leading-snug text-white/85">
-              Every spender, every token, one block a day. The board is free and needs no wallet. {s ? `Latest count: block ${s.block.toLocaleString("en-US")}.` : ""}
+              The spender board shows how much of the approval history has been read. It is free and needs no wallet. {s ? `Latest count: block ${s.block.toLocaleString("en-US")}.` : ""}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/spenders" className="btn btn-white">

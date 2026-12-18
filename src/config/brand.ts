@@ -10,7 +10,7 @@ const CA: string = "TBA";
  * instead of redirecting to a domain that does not serve the site.
  * 14 Dec 2026: allowra.xyz answers NXDOMAIN (not registered yet), so false. The lead flips it once the host serves the site.
  */
-export const DOMAIN_LIVE = false;
+export const DOMAIN_LIVE = true;
 
 export const isAddress = (v: string): v is `0x${string}` => /^0x[0-9a-fA-F]{40}$/.test(v);
 
@@ -22,7 +22,7 @@ const SLUG = "allowra";
 const TICKER = "ALRA";
 const DOMAIN = "allowra.xyz";
 /** X account of the project. The order says "https://x.com/" (not created yet), so empty: hides X links, twitter:site and sameAs. */
-const X_HANDLE: string = "";
+const X_HANDLE: string = "allowra_xyz";
 
 export const BRAND = {
   name: NAME,
@@ -35,16 +35,16 @@ export const BRAND = {
   /** Token name as the owner wrote it ("allowra"), shown with the brand spelling. */
   tokenName: "ALLOWRA",
   slogan:
-    "If one spender contract on Robinhood Chain were compromised tomorrow, how much could it pull? ALLOWRA adds up every open approval, spender by spender, in dollars.",
-  tagline: "Open approvals of the official stock tokens, USDG and WETH, counted per spender at one block and anchored on chain each day.",
+    "If one spender contract on Robinhood Chain were compromised tomorrow, how much could it pull? ALLOWRA adds up the open approvals it has read, spender by spender, in dollars.",
+  tagline: "Open approvals of the official stock tokens, USDG and WETH, counted per spender at one block.",
   category: "Token approval exposure index",
   chainName: "Robinhood Chain",
-  description: `${NAME} counts every open token approval on Robinhood Chain from the spender's side: for each spender contract, how many wallets approved it and how many dollars it could pull right now (the smaller of allowance and balance, priced with Chainlink feeds), for the official Robinhood stock tokens, USDG and WETH, including Permit2 allowances. Each day's count is a Merkle root on chain that anyone can check against the chain's own state root.`,
+  description: `${NAME} counts open token approvals on Robinhood Chain from the spender's side: for each spender contract, how many wallets approved it and how many dollars it could pull right now (the smaller of allowance and balance, priced with Chainlink feeds), for the official Robinhood stock tokens, USDG and WETH, including Permit2 allowances. Each counted day states how much of the approval history was read and hashes to one Merkle root; once that root is published on AllowraLedger, anyone can check it against the chain's own state root.`,
   x: X_HANDLE ? `https://x.com/${X_HANDLE}` : "",
   hasX: X_HANDLE.length > 0,
   xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
-  /** Public source repository: none announced yet, so empty (hides the footer link, sameAs and the llms.txt source line). */
-  github: "" as string,
+  /** Public source repository (footer link, sameAs, llms.txt source line). An empty value hides all of them. */
+  github: "https://github.com/allowra-xyz/allowra" as string,
   ca: CA,
 } as const;
 

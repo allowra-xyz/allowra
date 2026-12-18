@@ -2,7 +2,7 @@ import { isAddress } from "@/config/brand";
 import { LAYOUTS, PERMIT2, STOCK_FACTORY, STOCK_PROXY_CODEHASH, USDG, WETH } from "@/config/chainfacts";
 
 /*
- * AllowraLedger on Robinhood Chain. Not deployed yet (14 Dec 2026): the address, deploy block and deploy transaction live here
+ * AllowraLedger on Robinhood Chain. Deployed 18 Dec 2026: the address, deploy block and deploy transaction live here
  * (one place) and every page, /api/proof and llms.txt read them. Until the address is set, pages say "not deployed yet", the
  * fault and random-check buttons stay disabled, and the board shows the keeper's dry-run snapshot labelled as not published.
  *
@@ -15,10 +15,10 @@ import { LAYOUTS, PERMIT2, STOCK_FACTORY, STOCK_PROXY_CODEHASH, USDG, WETH } fro
  *   layouts              read on chain with state overrides (scripts/probe-layout2.mjs)
  */
 export const DEPLOYED = {
-  ledger: "" as string,
-  deployBlock: 0,
-  deployTx: "" as string,
-  publisher: "" as string,
+  ledger: "0x9ecbb26421094b4f3ea032e1f53a67c1bd4d953c" as string,
+  deployBlock: 141064842,
+  deployTx: "0x9a896b2f6691281129cfff8581cc6493923b185046feb6c0b70b87c1183464a2" as string,
+  publisher: "0x2c216d080968ad117449f241580e6ffd70958d16" as string,
 };
 
 export const PARAMS = {
@@ -46,7 +46,7 @@ export const ledgerLive = () => isAddress(CONTRACTS.ledger);
 /** One sentence about the on-chain ledger for meta descriptions and llms.txt; it follows the deploy state. */
 export function ledgerSentence(): string {
   return ledgerLive()
-    ? "Each day's count is a Merkle root on the AllowraLedger contract, tied to the chain's own state root, so anyone can prove a leaf right or record a fault."
+    ? "The AllowraLedger contract is deployed on Robinhood Chain: each day published there is one Merkle root tied to the chain's own state root, so anyone can prove a leaf right or record a fault. A day counts as published only where this site marks it so."
     : "The AllowraLedger contract is written and tested but not deployed yet, so no day is published on chain; the numbers shown come from the keeper's dry run at the block named next to them.";
 }
 
@@ -60,4 +60,6 @@ export const POWERS: string[] = [
 ];
 
 /** Team transactions shown on /evidence once they exist: hash + what it proves. Gas is read from each receipt, never typed here. */
-export const EVIDENCE_TXS: { hash: string; what: string }[] = [];
+export const EVIDENCE_TXS: { hash: string; what: string }[] = [
+  { hash: "0x9a896b2f6691281129cfff8581cc6493923b185046feb6c0b70b87c1183464a2", what: "Deployed AllowraLedger with the publisher and parameters listed above." },
+];

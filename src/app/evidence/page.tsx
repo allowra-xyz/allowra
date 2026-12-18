@@ -59,7 +59,7 @@ export default async function EvidencePage() {
           </dl>
         }
       >
-        The day files below are the board. Each one hashes to the root and file hash shown; once the contract is live, the same two numbers sit on chain and anyone can prove a leaf against the
+        The day files below are the board. Each one hashes to the root and file hash shown; once a day is published, the same two numbers sit on chain and anyone can prove a leaf against the
         block&apos;s state root or record a fault.
       </PageHead>
 
@@ -122,7 +122,7 @@ export default async function EvidencePage() {
           )}
           {list.some((x) => x.chain?.mode !== "published") ? (
             <p className="note mt-6 max-w-[760px]">
-              A dry run is the keeper&apos;s full count at a real block with real values, written to a file but not published: the contract is not deployed yet, so nobody can challenge it on chain.
+              A dry run is the keeper&apos;s full count at a real block with real values, written to a file but not published on AllowraLedger, so nobody can challenge it on chain.
             </p>
           ) : null}
         </div>

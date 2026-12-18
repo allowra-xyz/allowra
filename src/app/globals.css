@@ -347,6 +347,7 @@ body {
     background: rgb(255 255 255 / 0.75);
   }
   .drop {
+    pointer-events: auto;
     position: absolute;
     top: 68px;
     left: 0;
@@ -396,6 +397,7 @@ body {
     text-underline-offset: 3px;
   }
   .mmenu {
+    pointer-events: auto;
     position: fixed;
     inset: 0;
     z-index: 60;
@@ -785,11 +787,11 @@ body {
     background: var(--color-foot);
     color: #fff;
   }
-  .foot a {
+  .foot a:not(.btn) {
     color: rgb(255 255 255 / 0.86);
     text-decoration: none;
   }
-  .foot a:hover {
+  .foot a:not(.btn):hover {
     color: var(--color-neon);
   }
 

@@ -3,7 +3,7 @@ import { BRAND, CHAIN, hasGithub } from "@/config/brand";
 import { ledgerSentence } from "@/config/contracts";
 
 /** Share image version: bump when src/app/opengraph-image.jpg changes. */
-export const OG_V = "2f0f59b2";
+export const OG_V = "8c0c7deb";
 export const OG_ALT = `${BRAND.name}: how many dollars each spender contract on Robinhood Chain could pull from open approvals.`;
 
 export const HOME_TITLE = `${BRAND.name} | Open approvals on Robinhood Chain, counted per spender in dollars`;

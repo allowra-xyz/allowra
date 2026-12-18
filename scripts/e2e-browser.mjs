@@ -8,7 +8,6 @@
 // A fake EIP-6963 MetaMask (forwarding to anvil, which signs for its unlocked development account) and a fake Phantom are
 // injected.
 import { readFileSync } from "node:fs";
-import { execFileSync } from "node:child_process";
 
 const { chromium } = await import(process.env.PLAYWRIGHT_PATH ?? "playwright");
 const E = JSON.parse(readFileSync(process.argv[2] ?? "e2e.json", "utf8"));
@@ -125,31 +124,10 @@ const chips = (page, sel) => page.$$eval(`${sel} li .chip`, (els) => els.map((e)
   await ctx.close();
 }
 
-// 4. local deploy page: localhost only, creation code hash, deploy from the wallet, then verify-deployment
+// 4. the owner's deploy page is gone since the contract went live
 {
-  const { ctx, page } = await actor(1440, true);
-  await page.goto(BASE + "/deploy", { waitUntil: "networkidle" });
-  const sha = await page.textContent("[data-testid=creation-sha]");
-  ok("deploy page shows the creation code sha256", /^0x[0-9a-f]{64}$/.test((sha ?? "").trim()), sha);
-  await page.fill("[data-testid=publisher-input]", E.publisher);
-  await page.click("[data-testid=deploy-btn]");
-  const dlg = page.locator("[role=dialog]").first();
-  await dlg.waitFor();
-  await dlg.locator("button:has-text('MetaMask')").first().click();
-  await page.waitForSelector(".qs-acct", { timeout: 15000 });
-  await page.click("[data-testid=deploy-btn]");
-  await page.waitForSelector("[data-testid=deploy-address]", { timeout: 60000 });
-  const addr = (await page.textContent("[data-testid=deploy-address]")).trim();
-  const status = await page.textContent("[data-testid=deploy-status]");
-  const tx = /tx (0x[0-9a-f]{64})/.exec(status ?? "")?.[1];
-  ok("AllowraLedger deployed from the wallet", /^0x[0-9a-fA-F]{40}$/.test(addr), `${addr}`);
-  try {
-    const outV = execFileSync("node", ["scripts/verify-deployment.mjs", "--ledger", addr, "--tx", tx, "--publisher", E.publisher], { env: { ...process.env, VERIFY_RPC_URL: ANVIL }, encoding: "utf8" });
-    ok("verify-deployment passes for the browser deployment", /All checks passed/.test(outV), outV.trim().split("\n").filter((l) => /gas used/.test(l)).join(" "));
-  } catch (e) {
-    ok("verify-deployment passes for the browser deployment", false, String(e.stdout ?? e).slice(0, 400));
-  }
-  await ctx.close();
+  const r = await fetch(BASE + "/deploy");
+  ok("/deploy is a 404", r.status === 404, String(r.status));
 }
 
 // 5. address and spender pages read live

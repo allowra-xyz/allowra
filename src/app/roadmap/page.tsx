@@ -6,12 +6,12 @@ export const metadata = pageMeta({ path: "/roadmap", title: "Roadmap | ALLOWRA",
 
 export default function RoadmapPage() {
   const now: [string, string][] = [
-    ["Spender board", "Every spender of the tracked tokens, ranked by the dollars it could pull at the snapshot block."],
+    ["Spender board", "Spenders of the tracked tokens found so far, ranked by the dollars it could pull at the snapshot block."],
     ["Spender pages", "Wallets, tokens, largest pairs, and ERC-1967 slots read live next to the snapshot values."],
     ["Address check", "Open approvals of any wallet, each read again live."],
     ["Recount a spender", "20 random leaves checked in the browser: header hash, Merkle path, token reads, storage proofs."],
-    ["Daily keeper", "A full count at one block with Merkle root and storage proofs for the 16 randomly drawn leaves; run as a dry run until the contract is deployed."],
-    ["AllowraLedger", ledgerLive() ? "Deployed: daily roots, random checks and faults on chain." : "Written and tested (hostile, fuzz and fork tests); deployment is the next step."],
+    ["Daily keeper", "A full count at one block with Merkle root and storage proofs for the 16 randomly drawn leaves; a day stays a dry run until its root is published."],
+    ["AllowraLedger", ledgerLive() ? "Deployed and verified: it takes daily roots, random checks and faults. Published days are listed on /evidence." : "Written and tested (hostile, fuzz and fork tests); deployment is the next step."],
   ];
   const planned: [string, string][] = [
     ["Seven published days", "The first week of roots on chain, each with its 16 random leaves proven, plus one test fault recorded on purpose and shown on /evidence."],

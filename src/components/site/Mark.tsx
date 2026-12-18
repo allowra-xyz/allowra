@@ -1,22 +1,13 @@
 import { BRAND } from "@/config/brand";
 
 /*
- * The ALLOWRA mark: twelve dots on a ring, one of them filled larger (one spender among many). Drawn here until the owner
- * sends the real logo (referensi/tools/apply-owner-assets.mjs swaps it). Colour follows currentColor; `accent` fills the
- * larger dot.
+ * The ALLOWRA mark: the owner's artwork (public/brand/allowra-mark.webp, written by scripts/make-assets.mjs --from) used as a CSS
+ * mask, so it follows currentColor and reads on dark and on light surfaces.
  */
+const MASK = "url(/brand/allowra-mark.webp) center / contain no-repeat";
 export function Mark({ size = 22, accent = "currentColor" }: { size?: number; accent?: string }) {
-  const dots = Array.from({ length: 12 }, (_, i) => {
-    const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
-    return { x: 12 + Math.cos(a) * 8.6, y: 12 + Math.sin(a) * 8.6, big: i === 0 };
-  });
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      {dots.map((d, i) => (
-        <circle key={i} cx={d.x.toFixed(2)} cy={d.y.toFixed(2)} r={d.big ? 2.6 : 1.45} fill={d.big ? accent : "currentColor"} />
-      ))}
-      <circle cx="12" cy="12" r="2.1" fill="currentColor" />
-    </svg>
+    <span aria-hidden="true" className="inline-block shrink-0" style={{ width: size, height: size, backgroundColor: accent, mask: MASK, WebkitMask: MASK }} />
   );
 }
 

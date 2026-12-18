@@ -118,8 +118,15 @@ export async function recount(input: RecountInput, onStep: (s: Step[], pairs: Pa
   if (ledgerLive()) {
     try {
       const d = (await read<{ root: string }>({ to: CONTRACTS.ledger, abi: LEDGER_ABI, fn: "getDay", args: [input.day, input.version] })) as unknown as { root: string };
-      const ok = d.root?.toLowerCase() === input.root.toLowerCase();
-      set("chain", ok ? "pass" : "fail", ok ? `day ${input.day} version ${input.version}` : `contract root ${String(d.root).slice(0, 10)}…`);
+      const root = /^0x[0-9a-f]{64}$/i.test(d?.root ?? "") ? d.root.toLowerCase() : null;
+      const ok = root === input.root.toLowerCase();
+      if (root !== null && /^0x0+$/.test(root)) {
+        // Nothing is stored for this day and version. The version comes from the day file, so the contract itself is asked
+        // whether the day was ever published: only "never" is a note, any published version makes this file a mismatch.
+        const [current] = await read<readonly [number, unknown]>({ to: CONTRACTS.ledger, abi: LEDGER_ABI, fn: "currentDay", args: [input.day] });
+        if (Number(current) === 0) set("chain", "info", "this day is not published on AllowraLedger: the root is compared with its own day file only");
+        else set("chain", "fail", `the contract holds version ${Number(current)} of this day, not version ${input.version}`);
+      } else set("chain", ok ? "pass" : "fail", ok ? `day ${input.day} version ${input.version}` : `contract root ${root ? `${root.slice(0, 10)}…` : "not readable"}`);
     } catch {
       set("chain", "fail", "the contract could not be read");
     }
