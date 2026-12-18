@@ -6,7 +6,7 @@ export const metadata = pageMeta({ path: "/roadmap", title: "Roadmap | ALLOWRA",
 
 export default function RoadmapPage() {
   const now: [string, string][] = [
-    ["Spender board", "Spenders of the tracked tokens found so far, ranked by the dollars it could pull at the snapshot block."],
+    ["Spender board", "Spenders of the tracked tokens found so far, ranked by the dollars they could pull at the snapshot block."],
     ["Spender pages", "Wallets, tokens, largest pairs, and ERC-1967 slots read live next to the snapshot values."],
     ["Address check", "Open approvals of any wallet, each read again live."],
     ["Recount a spender", "20 random leaves checked in the browser: header hash, Merkle path, token reads, storage proofs."],

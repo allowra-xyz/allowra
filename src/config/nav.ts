@@ -5,7 +5,7 @@ export type NavMenu = { label: string; card: NavLink; links: NavLink[] };
 export const MENUS: NavMenu[] = [
   {
     label: "Index",
-    card: { href: "/spenders", label: "Spender board", note: "Spenders with open approvals, ranked by the dollars it could pull." },
+    card: { href: "/spenders", label: "Spender board", note: "Spenders with open approvals, ranked by the dollars they could pull." },
     links: [
       { href: "/address", label: "Check an address", note: "Your open approvals at the largest spenders, read live." },
       { href: "/#recount", label: "Recount a spender", note: "20 random pairs read live and compared with the day's root." },

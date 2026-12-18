@@ -5,7 +5,7 @@ import { boardRows, latest, priceAgeLine, summary } from "@/lib/server/view";
 import { LIMITS, pageMeta } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-export const metadata = pageMeta({ path: "/spenders", title: "Spender board | ALLOWRA", description: "Spenders with open approvals of the official stock tokens, USDG and WETH on Robinhood Chain, ranked by the dollars it could pull at the snapshot block." });
+export const metadata = pageMeta({ path: "/spenders", title: "Spender board | ALLOWRA", description: "Spenders with open approvals of the official stock tokens, USDG and WETH on Robinhood Chain, ranked by the dollars they could pull at the snapshot block." });
 
 export default function SpendersPage() {
   const d = latest();
