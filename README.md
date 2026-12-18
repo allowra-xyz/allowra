@@ -103,7 +103,7 @@ The site offers to add it when you connect.
 
 ## Token
 
-$ALRA is the ALLOWRA token on Robinhood Chain. Contract address: announced on https://allowra.xyz at launch. It has no promised value. Token features (Concept, not built): implementation-change alerts for spenders you approved and a paid API for the board; the board itself stays free.
+$ALRA is the ALLOWRA token on Robinhood Chain. Contract address: `0x284264262533e9F77C0FAA4299852E0e384dd79a` (also on https://allowra.xyz/token). Any other address is not ours. It has no promised value. Token features (Concept, not built): implementation-change alerts for spenders you approved and a paid API for the board; the board itself stays free.
 
 ## Deploy your own
 

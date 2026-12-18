@@ -12,7 +12,7 @@ export function CaPill({ testid = "ca-pill", tone = "dark" }: { testid?: string;
   return (
     <div className={`flex min-w-0 items-center gap-2 rounded border py-1.5 pl-3 pr-1.5 ${shell}`} data-testid={testid}>
       <span className="t-tiny shrink-0 opacity-70">{BRAND.symbol} CA</span>
-      <span className="mono min-w-0 flex-1 text-[12.5px] [overflow-wrap:anywhere]">{live ? BRAND.ca : "TBA (not launched yet)"}</span>
+      <span className="mono min-w-0 flex-1 text-[12px] [overflow-wrap:anywhere]">{live ? BRAND.ca : "TBA (not launched yet)"}</span>
       {live ? (
         <>
           <button

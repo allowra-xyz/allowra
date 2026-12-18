@@ -10,7 +10,7 @@ export default function TokenPage() {
   return (
     <>
       <PageHead label="Token" title={`${BRAND.symbol}, the ALLOWRA token.`} aside={<CaPill testid="ca-pill-token" />}>
-        {TOKEN.isLive ? `${BRAND.symbol} is live on Robinhood Chain. The address above is the only one.` : `${BRAND.symbol} has not launched yet. Until it does, any token using the name is not ours.`}
+        {TOKEN.isLive ? `${BRAND.symbol} is live on Robinhood Chain. The address on this page is the only one.` : `${BRAND.symbol} has not launched yet. Until it does, any token using the name is not ours.`}
       </PageHead>
       <section className="sec sec-white on-light">
         <div className="wrap grid gap-12 lg:grid-cols-2">
